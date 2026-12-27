@@ -381,7 +381,7 @@
         ],
         [
           "text",
-          "Springfield times using the University of Tehran calculation method."
+          "Twelver Shia (Ja’fari) prayer times calculated for Springfield, Virginia."
         ],
         [
           "link",
@@ -2861,6 +2861,67 @@
         }
       ],
       "subject": "Community workshop inquiry"
+    },
+    "privacy": {
+      "title": "App privacy",
+      "subject": "Privacy request",
+      "fields": [],
+      "blocks": [
+        [
+          "h2",
+          "Your privacy"
+        ],
+        [
+          "text",
+          "Imam Ali Center provides this app without an account. The app has no advertising or analytics SDKs. We do not track you across apps or websites or share data with data brokers."
+        ],
+        [
+          "h3",
+          "On your device"
+        ],
+        [
+          "text",
+          "Prayer times use fixed Springfield coordinates and the date on your device. The app does not request your location. Schedules, articles and gallery photos are bundled. Calendar events are saved only when you confirm them in Apple’s calendar editor."
+        ],
+        [
+          "h3",
+          "Information you send"
+        ],
+        [
+          "text",
+          "Inquiries and newsletter requests open a draft that you choose whether to send. Service and hall requests go to Imam Ali Center when you submit them. They can include names, email addresses, phone numbers, messages, religious or family details, identity documents and photos you select. Only provide information you are authorized to share."
+        ],
+        [
+          "text",
+          "The Center uses this information to respond, arrange services and keep necessary records. We retain it for as long as needed for these purposes and applicable obligations. Providers supporting those services may process it on our behalf."
+        ],
+        [
+          "h3",
+          "Online services"
+        ],
+        [
+          "text",
+          "The Center’s server receives network requests for verification and submissions. Maps use Apple Maps. Video thumbnails and playback use YouTube. Square processes donations and membership payments. These services can receive connection information such as your IP address. The app does not receive your payment card details."
+        ],
+        [
+          "h3",
+          "Questions or data requests"
+        ],
+        [
+          "text",
+          "To request access, correction or deletion, or to stop receiving updates, contact the Center at 7900 Backlick Road, Springfield, VA 22150. Children should ask a parent or guardian before sharing information."
+        ],
+        [
+          "link",
+          "admin@imamalicenter.org",
+          "mailto:admin@imamalicenter.org?subject=Privacy%20request"
+        ],
+        [
+          "link",
+          "(571) 444-3578",
+          "tel:+15714443578"
+        ]
+      ]
     }
   },
   "photos": [

@@ -358,6 +358,9 @@ struct VisitScreen: View {
                 visitRow("View programs", value: "Weekly and seasonal gatherings", symbol: "calendar") {
                     open(centerURL("/events/"))
                 }
+                visitRow("App privacy", value: "Information you share and how to reach us", symbol: "hand.raised") {
+                    open(centerURL("/privacy/"))
+                }
                 socialLinks
                 Text("Imam Ali Center is a nonprofit charitable organization established by Imam Shirazi World Foundation, a 501(c)(3) organization.")
                     .font(.subheadline).lineSpacing(2).foregroundStyle(CenterInk.muted).padding(.top, 22)

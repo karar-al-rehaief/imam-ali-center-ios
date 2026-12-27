@@ -14,6 +14,6 @@ Open **ImamAliCenter.xcodeproj**, choose the **ImamAliCenter** scheme, select **
 
 ## Content and connectivity
 
-The SwiftUI screens use bundled articles, gallery photos, form definitions and weekly programs. The Hijri calendar uses the device’s Umm al-Qura calendar. Local observances can vary. Springfield prayer times use AlAdhan with a local fallback. The content is a snapshot and schedule changes require an app update.
+The SwiftUI screens use bundled articles, gallery photos, form definitions and weekly programs. The Hijri calendar uses the device’s Umm al-Qura calendar. Local observances can vary. Twelver Shia (Ja’fari) prayer times are calculated offline at the Center’s coordinates using 16° for Fajr, 4° for Maghrib and 14° for Isha. The content is a snapshot and schedule changes require an app update.
 
 General inquiries, newsletter requests and volunteering open a draft addressed to admin@imamalicenter.org. Service and rental requests use the Center’s verification and submission APIs. Staff confirm hall availability and arrange payment. Square handles donations and membership payments. Third-party video, map, and payment services require connectivity.
