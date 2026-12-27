@@ -337,8 +337,8 @@ struct VisitScreen: View {
                 directContact("Call the Center", value: "(571) 444-3578", symbol: "phone.fill") {
                     launch("tel:+15714443578", fallback: "Call the Center at (571) 444-3578.")
                 }
-                directContact("Email the Center", value: "iacdmv@gmail.com", symbol: "envelope.fill") {
-                    launch("mailto:iacdmv@gmail.com", fallback: "Email the Center at iacdmv@gmail.com.")
+                directContact("Email the Center", value: "admin@imamalicenter.org", symbol: "envelope.fill") {
+                    launch("mailto:admin@imamalicenter.org", fallback: "Email the Center at admin@imamalicenter.org.")
                 }.padding(.top, 9)
                 Text("For parking, accessibility, or a program schedule check, please call before your visit.")
                     .font(.body).foregroundStyle(CenterInk.muted).lineSpacing(3)
@@ -368,7 +368,7 @@ struct VisitScreen: View {
         .foregroundStyle(CenterInk.pine).background(CenterInk.paper)
         .alert("Contact Imam Ali Center", isPresented: Binding(get: { unavailableMessage != nil }, set: { if !$0 { unavailableMessage = nil } })) {
             Button("Copy", action: {
-                if unavailableMessage?.contains("@") == true { UIPasteboard.general.string = "iacdmv@gmail.com" }
+                if unavailableMessage?.contains("@") == true { UIPasteboard.general.string = "admin@imamalicenter.org" }
                 else { UIPasteboard.general.string = "(571) 444-3578" }
                 unavailableMessage = nil
             })

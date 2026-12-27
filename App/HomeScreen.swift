@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct HomeScreen: View {
-    @ObservedObject private var schedule = WeeklyScheduleStore.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var chosenMeeting: WeeklyMeeting?
     let open: (URL) -> Void
@@ -23,7 +22,6 @@ struct HomeScreen: View {
             .frame(maxWidth: 700).frame(maxWidth: .infinity)
         }
         .background(CenterInk.paper)
-        .task { await schedule.refreshIfNeeded() }
         .sheet(item: $chosenMeeting) { meeting in
             UpcomingGathering(meeting: meeting).presentationDragIndicator(.visible)
         }
@@ -72,7 +70,7 @@ struct HomeScreen: View {
                 VStack(alignment: .leading, spacing: 4) { sectionTitle("Coming up"); scheduleButton }
             }.padding(.bottom, 4)
             TimelineView(.periodic(from: .now, by: 60)) { timeline in
-                let next = Array(schedule.upcoming(after: timeline.date).prefix(2))
+                let next = Array(WeeklyMeeting.upcoming(after: timeline.date).prefix(2))
                 ForEach(next, id: \.meeting.id) { item in
                     Divider()
                     Button { chosenMeeting = item.meeting } label: {

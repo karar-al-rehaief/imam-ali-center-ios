@@ -194,13 +194,13 @@ private struct CommunityPhotoViewer: View {
     }
 }
 
-private struct ZoomablePhoto: UIViewRepresentable {
+struct ZoomablePhoto: UIViewRepresentable {
     let name: String
     let description: String
 
     func makeUIView(context: Context) -> PhotoScrollView {
         let scroll = PhotoScrollView()
-        scroll.photo.image = UIImage(named: name)
+        scroll.photo.image = localImage(name) ?? UIImage(named: name)
         scroll.photo.accessibilityLabel = description
         return scroll
     }
@@ -208,7 +208,7 @@ private struct ZoomablePhoto: UIViewRepresentable {
     func updateUIView(_ uiView: PhotoScrollView, context: Context) {}
 }
 
-private final class PhotoScrollView: UIScrollView, UIScrollViewDelegate {
+final class PhotoScrollView: UIScrollView, UIScrollViewDelegate {
     let photo = UIImageView()
     private var lastSize = CGSize.zero
 

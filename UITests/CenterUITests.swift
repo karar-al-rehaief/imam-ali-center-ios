@@ -120,24 +120,12 @@ final class CenterUITests: XCTestCase {
         let result = app.buttons.matching(NSPredicate(format:"label CONTAINS[c] %@", "Marriage & Nikah")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 3))
         result.tap()
-        XCTAssertTrue(app.buttons["Page options"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 5))
-        let pageHeading = app.webViews.firstMatch.descendants(matching: .any).matching(NSPredicate(format:"label CONTAINS[c] %@", "Marriage")).firstMatch
-        XCTAssertTrue(pageHeading.waitForExistence(timeout: 25))
-        assertTouchSize(app.buttons["Page options"])
+        XCTAssertTrue(app.navigationBars["Marriage & Nikah"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
         capture("Service detail")
-        if !app.staticTexts["Saved copy"].exists {
-            app.buttons["Page options"].tap()
-            app.buttons["Read saved copy"].tap()
-        }
-        XCTAssertTrue(app.staticTexts["Saved copy"].waitForExistence(timeout: 4))
-        XCTAssertTrue(pageHeading.waitForExistence(timeout: 5))
-        if app.buttons["Close"].firstMatch.exists {
-            app.buttons["Close"].firstMatch.tap()
-        } else {
-            app.buttons["Page options"].tap()
-            app.buttons["Close"].firstMatch.tap()
-        }
+        app.buttons["Fill out the form"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Request a service"].waitForExistence(timeout: 5))
+        app.buttons["Close"].firstMatch.tap()
         app.tabBars.buttons["Visit"].tap()
         XCTAssertTrue(app.staticTexts["Visit the Center."].waitForExistence(timeout: 4))
         capture("Visit")

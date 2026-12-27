@@ -14,6 +14,6 @@ Open **ImamAliCenter.xcodeproj**, choose the **ImamAliCenter** scheme, select **
 
 ## Content and connectivity
 
-The native home, directory, contact details and Springfield prayer calculations are bundled. The weekly schedule refreshes from the Center’s homepage and uses the last valid schedule, or the bundled one, when offline. Prayer times use the same AlAdhan settings and local calculation as the Center’s website. The app also includes read-only copies of the site’s detail pages and selected photos for offline reading. In a detail page, use the ••• menu to read the saved copy. The bundled content reflects the website on November 4, 2026.
+The SwiftUI screens use bundled articles, gallery photos, form definitions and weekly programs. The Hijri calendar uses the device’s Umm al-Qura calendar. Local observances can vary. Springfield prayer times use AlAdhan with a local fallback. The content is a snapshot and schedule changes require an app update.
 
-An internet connection is needed for current website content, maps, media, inquiry forms and donations. Those actions keep the Center’s published destinations and verification steps. Phone calls, email and directions open through the device’s available apps.
+General inquiries, newsletter requests and volunteering open a draft addressed to admin@imamalicenter.org. Service and rental requests use the Center’s verification and submission APIs. Staff confirm hall availability and arrange payment. Square handles donations and membership payments. Third-party video, map, and payment services require connectivity.

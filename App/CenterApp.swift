@@ -111,7 +111,7 @@ struct CenterShell: View {
             let path = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
             switch (path, url.fragment ?? "") {
             case ("prayer-times", ""), ("", "prayer-times"): prayer = true
-            case ("", "programs"): tab = .programs
+            case ("events", ""), ("", "programs"): tab = .programs
             case ("contact", ""), ("", "contact"): tab = .visit
             case ("", ""), ("", "home"): tab = .home
             default: detail = CenterPage(url: url)

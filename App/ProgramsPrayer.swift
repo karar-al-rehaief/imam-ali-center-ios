@@ -45,6 +45,7 @@ private struct AlmanacLink: View {
 /// The system editor lets the visitor pick a calendar, review recurrence, or cancel before saving.
 struct MeetingCalendarEditor: UIViewControllerRepresentable {
     let meeting: WeeklyMeeting
+    var selectedDay: Date? = nil
     let done: () -> Void
 
     final class Coordinator: NSObject, EKEventEditViewDelegate {
@@ -60,15 +61,14 @@ struct MeetingCalendarEditor: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> EKEventEditViewController {
         let store = context.coordinator.store
         let event = EKEvent(eventStore: store)
-        let start = meeting.nextOccurrence(after: Date())
+        let start = selectedDay.flatMap { SpringfieldClock.calendar.date(bySettingHour: meeting.hour, minute: meeting.minute, second: 0, of: $0) } ?? meeting.nextOccurrence(after: Date())
         event.title = meeting.name
         event.startDate = start
         event.endDate = start
         event.timeZone = SpringfieldClock.zone
         event.location = meeting.location == "Imam Ali Center" ? "Imam Ali Center, 7900 Backlick Rd, Springfield, VA 22150" : meeting.location
         event.notes = meeting.speaker + ". Check the IAC events page for schedule updates."
-        event.url = AlmanacStyle.url("/events/")
-        event.addRecurrenceRule(EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, end: nil))
+        if selectedDay == nil { event.addRecurrenceRule(EKRecurrenceRule(recurrenceWith: .weekly, interval: 1, end: nil)) }
         let editor = EKEventEditViewController()
         editor.eventStore = store
         editor.event = event
@@ -80,8 +80,6 @@ struct MeetingCalendarEditor: UIViewControllerRepresentable {
 
 struct ProgramsScreen: View {
     let open: (URL) -> Void
-    @ObservedObject private var schedule = WeeklyScheduleStore.shared
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var seasonal = false
     @State private var editing: WeeklyMeeting?
@@ -104,9 +102,9 @@ struct ProgramsScreen: View {
                 if seasonal {
                     seasonalContent
                 } else {
-                    Text("Times are local to Springfield, Virginia.")
+                    Text("Times are local to Springfield, Virginia. Confirm schedule changes with the Center.")
                         .font(.body).foregroundStyle(AlmanacStyle.muted).padding(.vertical, 5)
-                    ForEach(schedule.meetings) { meeting in
+                    ForEach(WeeklyMeeting.regular) { meeting in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(meeting.weekdayLabel + " · " + meeting.timeLabel)
                                 .font(.headline).foregroundStyle(AlmanacStyle.rust)
@@ -132,7 +130,7 @@ struct ProgramsScreen: View {
                         }.padding(.vertical, 18).frame(maxWidth: .infinity, alignment: .leading)
                         AlmanacRule()
                     }
-                    Text((schedule.meetings.allSatisfy { $0.location == "Imam Ali Center" } ? "Weekly gatherings meet at Imam Ali Center. " : "") + "Check the calendar before visiting.")
+                    Text((WeeklyMeeting.regular.allSatisfy { $0.location == "Imam Ali Center" } ? "Weekly gatherings meet at Imam Ali Center. " : "") + "Check the calendar before visiting.")
                         .font(.body).foregroundStyle(AlmanacStyle.muted).padding(.vertical, 16)
                     AlmanacLink(title: "Program calendar", symbol: "calendar") { open(AlmanacStyle.url("/calendar/")) }
                     AlmanacLink(title: "Contact and directions", symbol: "mappin.and.ellipse") { open(AlmanacStyle.url("/contact/")) }
@@ -147,8 +145,6 @@ struct ProgramsScreen: View {
             .frame(maxWidth: .infinity)
         }
         .foregroundStyle(AlmanacStyle.pine).background(AlmanacStyle.paper).tint(AlmanacStyle.pine)
-        .task(id: scenePhase) { if scenePhase == .active { await schedule.refreshIfNeeded() } }
-        .refreshable { await schedule.refreshIfNeeded(force: true) }
         .sheet(item: $editing) { meeting in
             MeetingCalendarEditor(meeting: meeting) { editing = nil }.ignoresSafeArea()
         }
